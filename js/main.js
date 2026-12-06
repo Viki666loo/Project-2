@@ -25,7 +25,7 @@ function cardHTML(item) {
 
                     <div class="d-flex flex-wrap gap-2 mt-auto">
                         ${recipeLink}
-                        <button type="button" class="btn-subtle theme-secendary save-btn" data-id="${item.id}" aria-pressed="false">Save</button>
+                        <button type="button" class="btn-subtle theme-secondary save-btn" data-id="${item.id}" aria-pressed="false">Save</button>
                     </div>
                 </div>
             </article>
