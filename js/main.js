@@ -73,3 +73,23 @@ function toggleSave(event) {
 if (recipeList) {
     recipeList.addEventListener("click", toggleSave);
 }
+
+const readMoreBtn = document.querySelector("#readMoreBtn");
+const moreInfo = document.querySelector("#moreInfo");
+
+//Shows and hides button
+function toggleReadMore() {
+    moreInfo.classList.toggle("d-none");
+
+    if (moreInfo.classList.contains("d-none")) {
+        readMoreBtn.textContent = "Read More";
+        readMoreBtn.setAttribute("aria-expanded", "false");
+    } else {
+        readMoreBtn.textContent = "Read Less";
+        readMoreBtn.setAttribute("aria-expanded", "true");
+    }
+}
+
+if (readMoreBtn && moreInfo) {
+    readMoreBtn.addEventListener("click", toggleReadMore);
+}
