@@ -1,4 +1,5 @@
 const recipeList = document.querySelector("#recipeList");
+//Creates one bread card.
 function cardHTML(item) {
     return `
         <div class="col-12 md:col-6 lg:col-4">
@@ -12,14 +13,14 @@ function cardHTML(item) {
                     <p>Servings: ${item.servings}</p>
 
                     <div class="d-flex flex-wrap gap-2 mt-auto">
-                        <a class="btn btn-solid theme-primary" href="detail.html?id=${item.id}">View Recipe</a>
-                        <button type="button" class="btn-subtle theme-secindary save-btn" data-id="${item.id}" aria-pressed="false">Save</button>
+                        <a class="btn-solid theme-primary" href="detail.html?id=${item.id}">View Recipe</a>
+                        <button type="button" class="btn-subtle theme-secendary save-btn" data-id="${item.id}" aria-pressed="false">Save</button>
                     </div>
                 </div>
             </article>
         </div>
     `;
-}
+}  
 
 if (recipeList) {
     recipeList.innerHTML = items.map(cardHTML).join("");
@@ -28,13 +29,19 @@ if (recipeList) {
 const themeBtn=document.querySelector("#themeBtn");
 const html=document.querySelector("html");
 
+//Switches between light and dark mode.
 function toggleTheme() {
     if (html.getAttribute("data-bs-theme") === "light"){
         html.setAttribute("data-bs-theme","dark");
         themeBtn.textContent = "Light mode";
-        themeBtn.setAttributte("aria-pressed","true");
+        themeBtn.setAttribute("aria-pressed","true");
     } else {
         html.setAttribute("data-bs-theme","light");
         themeBtn.textContent = "Dark mode";
-        themeBtn.setAttributte("aria-pressed","false");
+        themeBtn.setAttribute("aria-pressed","false");
+    }
+}
+
+    if (themeBtn) {
+        themeBtn.addEventListener("click", toggleTheme);
     }
