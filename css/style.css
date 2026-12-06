@@ -263,3 +263,14 @@ summary:focus-visible {
 .btn-solid.theme-primary:hover{
     color: var(--bs-primary-contrast);
 }
+
+.drawer-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+
+.drawer-header h2 {
+    margin-bottom: 0;
+}
