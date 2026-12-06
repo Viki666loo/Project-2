@@ -1,1 +1,95 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Little Loaf</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
 
+    <script type="module" src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/data.js" defer></script>
+    <script src="js/main.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <nav class="navbar container d-flex flex-wrap align-items-center justify-content-between gap-3" aria-label="Main navigation">
+            <a class="navbar-brand site-name" href="index.html">Little Loaf</a>
+
+            <div class="d-none md:d-flex gap-3">
+                <a class="nav-link active" href="index.html" aria-current="page">Home</a>
+                <a class="nav-link" href="detail.html">Recipe</a>
+                <a class="nav-link" href="contact.html">Contact</a>
+            </div>
+
+            <div class="d-flex flex-wrap align-items-center gap-2">
+                <button type="button" id="themeBtn" class="btn-subtle theme-secondary" aria-pressed="false">Dark mode</button>
+
+                <span class="badge theme-primary" role="status" aria-live="polite">
+                    Saved: <span id="savedCount">0</span>
+                </span>
+
+                <button
+                    type="button"
+                    class="btn-subtle theme-secondary md:d-none"
+                    data-bs-toggle="drawer"
+                    data-bs-target="#mobileMenu"
+                    aria-controls="mobileMenu"
+                    aria-label="Open navigation menu">Menu
+                </button>
+            </div>
+
+            <dialog class="drawer drawer-end" id="mobileMenu" aria-labelledby="mobileMenuTitle">
+                <div class="drawer-header">
+                    <h2 class="h5" id="mobileMenuTitle">Little Loaf</h2>
+                    <button type="button" class="btn-subtle theme-secondary" data-bs-dismiss="drawer" aria-label="Close navigation menu">Close</button>
+                </div>
+
+                <div class="drawer-body">
+                    <div class="d-flex flex-column gap-3">
+                        <a class="nav-link active" href="index.html" aria-current="page">Home</a>
+                        <a class="nav-link" href="detail.html">Recipe</a>
+                        <a class="nav-link" href="contact.html">Contact</a>
+                    </div>
+                </div>
+            </dialog>             
+        </nav>
+    </header>
+
+    <main class="container py-4">
+        <section class="row g-4 align-items-center" aria-labelledby="heroTitle">
+            <div class="col-12 lg:col-8">
+                <div class="spotlight">
+                    <img class="hero-image img-fluid rounded" src="images/pic-4.png" alt="A selection of freshly baked bread on a wooden table">
+                    <div class="hero-text py-4">
+                        <h1 id="heroTitle">Fresh bread, <br>made at home</h1>
+                        <p>Welcome to Little Loaf, a small baking magazine for bread lovers!</p>
+                        <a class="btn-solid theme-primary" href="detail.html">View Recipe</a>
+                    </div>
+                </div>
+            </div>
+
+            <aside class="col-12 lg:col-4" id="about">
+                <div class="about p-4 rounded">
+                    <h2>About Little Loaf</h2>
+                    <p>A little space for people who love homemade bread.</p>
+                    <p>We share recipes, tips, and stories about the joy of baking bread at home.</p>
+                    <a href="#recipes">Explore our bread collection</a>
+                </div>
+            </aside>
+        </section>
+
+    <section class="recipe my-5" id="recipes" aria-labelledby="recipesTitle">
+        <h2 class="mb-4" id="recipesTitle">Our Bread Collection</h2>
+        <div class="row g-4" id="recipeList"></div>
+    </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <p>&copy; 2026 Little Loaf. All rights reserved.</p>
+            <p>Contact us at <a href="mailto:viki.luo@mail.utoronto.ca">viki.luo@mail.utoronto.ca</a></p>
+        </div>
+    </footer>
+</body>
+</html>
