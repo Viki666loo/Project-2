@@ -24,3 +24,17 @@ function cardHTML(item) {
 if (recipeList) {
     recipeList.innerHTML = items.map(cardHTML).join("");
 }
+
+const themeBtn=document.querySelector("#themeBtn");
+const html=document.querySelector("html");
+
+function toggleTheme() {
+    if (html.getAttribute("data-bs-theme") === "light"){
+        html.setAttribute("data-bs-theme","dark");
+        themeBtn.textContent = "Light mode";
+        themeBtn.setAttributte("aria-pressed","true");
+    } else {
+        html.setAttribute("data-bs-theme","light");
+        themeBtn.textContent = "Dark mode";
+        themeBtn.setAttributte("aria-pressed","false");
+    }
