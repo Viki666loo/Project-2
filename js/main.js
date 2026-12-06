@@ -1,6 +1,17 @@
 const recipeList = document.querySelector("#recipeList");
 //Creates one bread card.
 function cardHTML(item) {
+    let recipeLink = "";
+
+    if (item.id === 1) {
+        recipeLink = `
+            <a class="btn-solid theme-primary" href="detail.html">View Recipe</a>
+            `;
+    }else {
+        recipeLink = `
+            <button type="button" class="btn-subtle theme-secondary" disabled> Coming Soon</button>
+            `;
+    }
     return `
         <div class="col-12 md:col-6 lg:col-4">
             <article class="card h-100">
@@ -13,7 +24,7 @@ function cardHTML(item) {
                     <p>Servings: ${item.servings}</p>
 
                     <div class="d-flex flex-wrap gap-2 mt-auto">
-                        <a class="btn-solid theme-primary" href="detail.html?id=${item.id}">View Recipe</a>
+                        ${recipeLink}
                         <button type="button" class="btn-subtle theme-secendary save-btn" data-id="${item.id}" aria-pressed="false">Save</button>
                     </div>
                 </div>
