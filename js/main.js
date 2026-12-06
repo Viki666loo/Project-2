@@ -104,3 +104,16 @@ function toggleReadMore() {
 if (readMoreBtn && moreInfo) {
     readMoreBtn.addEventListener("click", toggleReadMore);
 }
+
+const message = document.querySelector("#message");
+const charCount = document.querySelector("#charCount");
+
+//Updates character count for contact form.
+function updateCharCount() {
+    charCount.textContent = message.value.length;
+}
+
+if (message && charCount) {
+    message.addEventListener("input", updateCharCount);
+    updateCharCount();
+}
