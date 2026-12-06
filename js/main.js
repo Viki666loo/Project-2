@@ -1,0 +1,26 @@
+const recipeList = document.querySelector("#recipeList");
+function cardHTML(item) {
+    return `
+        <div class="col-12 md:col-6 lg:col-4">
+            <article class="card h-100">
+                <img src="${item.image}" alt="${item.title}">
+                <div class="card-body d-flex flex-column">
+                    <h3>${item.title}</h3>
+                    <p>${item.description}</p>
+                    <p>${item.category}</p>
+                    <p>Difficulty: ${item.difficulty}</p>
+                    <p>Servings: ${item.servings}</p>
+
+                    <div class="d-flex flex-wrap gap-2 mt-auto">
+                        <a class="btn btn-solid theme-primary" href="detail.html?id=${item.id}">View Recipe</a>
+                        <button type="button" class="btn-subtle theme-secindary save-btn" data-id="${item.id}" aria-pressed="false">Save</button>
+                    </div>
+                </div>
+            </article>
+        </div>
+    `;
+}
+
+if (recipeList) {
+    recipeList.innerHTML = items.map(cardHTML).join("");
+}
