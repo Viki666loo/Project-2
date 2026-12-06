@@ -9,7 +9,7 @@ function cardHTML(item) {
             `;
     }else {
         recipeLink = `
-            <button type="button" class="btn-subtle theme-secondary" disabled> Coming Soon</button>
+            <button type="button" class="btn-subtle theme-secondary" disabled> Recipe Coming Soon </button>
             `;
     }
     return `

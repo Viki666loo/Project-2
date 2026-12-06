@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Little Loaf - Contact</title>
+
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+
+    <script type="module" src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/data.js" defer></script>
+    <script src="js/main.js" defer></script>
+</head>
+
+<body>
+    <header class="site-header">
+        <nav class="navbar container d-flex flex-wrap align-items-center justify-content-between gap-3" aria-label="Main navigation">
+            <a class="navbar-brand site-name" href="index.html"> Little Loaf </a>
+
+            <div class="d-none md:d-flex gap-3">
+                <a class="nav-link" href="index.html">Home</a>
+                <a class="nav-link" href="detail.html">Recipe</a>
+                <a class="nav-link active" href="contact.html" aria-current="page"> Contact </a>
+            </div>
+
+            <div class="d-flex flex-wrap align-items-center gap-2">
+                <button
+                    type="button"
+                    id="themeBtn"
+                    class="btn-subtle theme-secondary"
+                    aria-pressed="false">
+                    Dark mode
+                </button>
+
+                <span class="badge theme-primary" role="status" aria-live="polite">
+                    Saved: <span id="savedCount">0</span>
+                </span>
+
+                <button
+                    type="button"
+                    class="btn-subtle theme-secondary md:d-none"
+                    data-bs-toggle="drawer"
+                    data-bs-target="#mobileMenu"
+                    aria-controls="mobileMenu"
+                    aria-label="Open navigation menu">
+                    Menu
+                </button>
+            </div>
+
+            <dialog
+                class="drawer drawer-end"
+                id="mobileMenu"
+                aria-labelledby="mobileMenuTitle">
+
+                <div class="drawer-header">
+                    <h2 class="h5" id="mobileMenuTitle">Little Loaf</h2>
+
+                    <button
+                        type="button"
+                        class="btn-subtle theme-secondary"
+                        data-bs-dismiss="drawer"
+                        aria-label="Close navigation menu">
+                        Close
+                    </button>
+                </div>
+
+                <div class="drawer-body">
+                    <div class="d-flex flex-column gap-3">
+                        <a class="nav-link" href="index.html">Home</a>
+                        <a class="nav-link" href="detail.html">Recipe</a>
+                        <a class="nav-link active"
+                           href="contact.html"
+                           aria-current="page">
+                           Contact
+                        </a>
+                    </div>
+                </div>
+            </dialog>
+        </nav>
+    </header>
+
+    <main class="container py-4">
+        <section aria-labelledby="contactTitle">
+            <h1 id="contactTitle">Contact &amp; Order Enquiries</h1>
+            <p>Have a recipe question or want to order bread? Tell us which bread you would like, the quantity, and your pickup time and date.</p>
+            <p>This is a class project. The form does not send messages.</p>
+
+            <form class="contact-form" id="contactForm">
+                <div class="row g-4">
+
+                    <div class="col-12 md:col-6">
+                        <label class="form-label" for="firstName">
+                            First Name
+                        </label>
+                        <input
+                            class="form-control"
+                            type="text"
+                            id="firstName"
+                            name="firstName"
+                            autocomplete="given-name"
+                            required>
+                    </div>
+
+                    <div class="col-12 md:col-6">
+                        <label class="form-label" for="lastName">
+                            Last Name
+                        </label>
+                        <input
+                            class="form-control"
+                            type="text"
+                            id="lastName"
+                            name="lastName"
+                            autocomplete="family-name"
+                            required>
+                    </div>
+
+                    <div class="col-12">
+                        <label class="form-label" for="email">
+                            Email
+                        </label>
+                        <input
+                            class="form-control"
+                            type="email"
+                            id="email"
+                            name="email"
+                            autocomplete="email"
+                            required>
+                    </div>
+
+                    <div class="col-12">
+                        <label class="form-label" for="topic">
+                            Topic
+                        </label>
+                        <select
+                            class="form-control"
+                            id="topic"
+                            name="topic"
+                            required>
+                            <option value="">Choose a topic</option>
+                            <option value="order">Bread Order</option>
+                            <option value="recipe">Recipe Question</option>
+                            <option value="suggestion">Recipe Suggestion</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="col-12">
+                        <label class="form-label" for="message">
+                            Message
+                        </label>
+                        <textarea
+                            class="form-control"
+                            id="message"
+                            name="message"
+                            rows="6"
+                            maxlength="500"
+                            aria-describedby="messageCount"
+                            required></textarea>
+
+                        <p id="messageCount">
+                            <span id="charCount">0</span> / 500 characters
+                        </p>
+                    </div>
+
+                    <div class="col-12">
+                        <input
+                            type="checkbox"
+                            id="consent"
+                            name="consent"
+                            required>
+                        <label for="consent">
+                            I agree to be contacted about my message.
+                        </label>
+                    </div>
+
+                    <div class="col-12">
+                        <button
+                            type="submit"
+                            class="btn-solid theme-primary">
+                            Send
+                        </button>
+                    </div>
+
+                </div>
+
+                <p id="formStatus" role="status" class="mt-4"></p>
+            </form>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <p>&copy; 2026 Little Loaf. All rights reserved.</p>
+            <p>
+                Contact us at
+                <a href="mailto:viki.luo@mail.utoronto.ca">
+                    viki.luo@mail.utoronto.ca
+                </a>
+            </p>
+        </div>
+    </footer>
+</body>
+</html>
