@@ -45,3 +45,31 @@ function toggleTheme() {
     if (themeBtn) {
         themeBtn.addEventListener("click", toggleTheme);
     }
+
+const savedCount = document.querySelector("#savedCount");
+
+// Save button
+function toggleSave(event) {
+    const button = event.target.closest(".save-btn");
+
+    if (!button) {
+        return;
+    }
+
+    const card = button.closest(".card");
+    card.classList.toggle("is-saved");
+
+    if (card.classList.contains("is-saved")) {
+        button.textContent = "Saved";
+        button.setAttribute("aria-pressed", "true");
+    } else {
+        button.textContent = "Save";
+        button.setAttribute("aria-pressed", "false");
+    }
+
+    savedCount.textContent = recipeList.querySelectorAll(".is-saved").length;
+}
+
+if (recipeList) {
+    recipeList.addEventListener("click", toggleSave);
+}
