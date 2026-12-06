@@ -117,3 +117,16 @@ if (message && charCount) {
     message.addEventListener("input", updateCharCount);
     updateCharCount();
 }
+
+const contactForm = document.querySelector("#contactForm");
+const formStatus = document.querySelector("#formStatus");
+
+//shows a demo message
+function handleFormSubmit(event) {
+    event.preventDefault();
+    formStatus.textContent = "Thank you for your message! This is a class project, so the form does not send messages.";
+}
+
+if (contactForm && formStatus) {
+    contactForm.addEventListener("submit", handleFormSubmit);
+}
